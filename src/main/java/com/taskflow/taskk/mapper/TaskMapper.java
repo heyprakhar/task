@@ -58,10 +58,6 @@ public class TaskMapper {
             task.setDescription(taskDTO.getDescription());
         }
 
-        if (taskDTO.getStatus() != null) {
-            task.setStatus(taskDTO.getStatus());
-        }
-
         if (taskDTO.getPriority() != null) {
             task.setPriority(taskDTO.getPriority());
         }

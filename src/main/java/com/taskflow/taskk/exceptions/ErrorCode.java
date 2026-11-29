@@ -28,6 +28,7 @@ public enum ErrorCode {
     INVALID_ARGUMENT(HttpStatus.BAD_REQUEST, "Invalid argument provided"),
     INVALID_STATE(HttpStatus.BAD_REQUEST, "Invalid system state"),
     INVALID_STAGE_TRANSITION(HttpStatus.BAD_REQUEST, "Invalid appointment stage transition"),
+    INVALID_STATUS_TRANSITION(HttpStatus.BAD_REQUEST, "Invalid task status transition"),
 
     // ─── Resource ─────────────────────────────────────────────────────────────
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "User not found"),

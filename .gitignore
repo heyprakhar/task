@@ -34,3 +34,6 @@ build/
 
 #### Spring Boot local configuration ####
 /src/main/resources/application.properties
+
+### Temp folder ###
+/src/main/java/com/taskflow/taskk/temp/

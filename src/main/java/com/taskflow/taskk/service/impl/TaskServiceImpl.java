@@ -5,6 +5,7 @@ import com.taskflow.taskk.dto.TaskDTO;
 import com.taskflow.taskk.dto.UserDTO;
 import com.taskflow.taskk.dto.responseDto.ListResponseDTO;
 import com.taskflow.taskk.entity.Task;
+import com.taskflow.taskk.enums.TaskStatus;
 import com.taskflow.taskk.exceptions.BusinessException;
 import com.taskflow.taskk.exceptions.ErrorCode;
 import com.taskflow.taskk.mapper.TaskMapper;
@@ -125,6 +126,11 @@ public class TaskServiceImpl implements TaskService {
             validateAssignee(taskDTO.getAssignedTo());
         }
 
+        if (taskDTO.getStatus() != null) {
+            validateStatusTransition(task.getStatus(), taskDTO.getStatus());
+            task.setStatus(taskDTO.getStatus());
+        }
+
         TaskMapper.updateEntity(task, taskDTO);
         task.setUpdatedBy(userDTO.getId());
         taskRepository.save(task);
@@ -202,6 +208,12 @@ public class TaskServiceImpl implements TaskService {
 
         if (taskDTO.getAssignedTo() != null && taskDTO.getAssignedTo() <= 0) {
             throw new BusinessException(ErrorCode.BAD_REQUEST, "Assigned user id must be valid.");
+        }
+    }
+
+    private void validateStatusTransition(TaskStatus current, TaskStatus target) {
+        if (!current.canTransitionTo(target)) {
+            throw new BusinessException(ErrorCode.INVALID_STATUS_TRANSITION, "Cannot transition task from " + current + " to " + target + ".");
         }
     }
 
