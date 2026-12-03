@@ -1,6 +1,7 @@
 package com.taskflow.taskk.service.impl;
 
-import com.taskflow.taskk.exceptions.EmailTemplateException;
+import com.taskflow.taskk.exceptions.BusinessException;
+import com.taskflow.taskk.exceptions.ErrorCode;
 import com.taskflow.taskk.service.serviceInterface.EmailTemplateService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +25,7 @@ public class EmailTemplateServiceImpl implements EmailTemplateService {
     public String render(String templateName, Map<String, Object> variables) {
 
         if (templateName == null || templateName.isBlank()) {
-            throw new EmailTemplateException("Email template name must not be null or blank");
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "Email template name must not be null or blank");
         }
 
         try {
@@ -39,7 +40,7 @@ public class EmailTemplateServiceImpl implements EmailTemplateService {
 
             log.warn("Failed to render email template: {}", templateName, exception);
 
-            throw new EmailTemplateException("Failed to render email template: " + templateName, exception);
+            throw new BusinessException(ErrorCode.INTERNAL_SERVER_ERROR, "Failed to render email template: ");
 
         }
 

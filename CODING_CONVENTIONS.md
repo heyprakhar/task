@@ -75,7 +75,7 @@ com.<org>.<app>
 | Mapper                | `Mapper`                    | `TaskMapper`, `UserMapper`               |
 | Specification         | `Specification`             | `TaskSpecification`, `UserSpecification` |
 | Enum                  | Singular noun               | `TaskStatus`, `TaskPriority`             |
-| Exception             | `Exception`                 | `BusinessException`, `EmailException`    |
+| Exception             | `Exception`                 | `BusinessException`   |
 | Configuration         | `Config`                    | `SecurityConfig`, `AsyncConfig`          |
 | Filter / Interceptor  | `Filter` / `Interceptor`    | `TraceIdFilter`, `RequestLoggingInterceptor` |
 | Constants class       | `Constants`                 | `Constants`                              |

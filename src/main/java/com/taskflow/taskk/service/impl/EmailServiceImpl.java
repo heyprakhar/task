@@ -4,7 +4,8 @@ import com.taskflow.taskk.config.email.EmailProperties;
 import com.taskflow.taskk.dto.email.EmailAttachment;
 import com.taskflow.taskk.dto.email.EmailRequest;
 import com.taskflow.taskk.dto.email.EmailTemplateRequest;
-import com.taskflow.taskk.exceptions.EmailException;
+import com.taskflow.taskk.exceptions.BusinessException;
+import com.taskflow.taskk.exceptions.ErrorCode;
 import com.taskflow.taskk.mapper.EmailMapper;
 import com.taskflow.taskk.service.serviceInterface.EmailService;
 import com.taskflow.taskk.service.serviceInterface.EmailTemplateService;
@@ -57,7 +58,7 @@ public class EmailServiceImpl implements EmailService {
 
         } catch (MessagingException exception) {
             log.error("Failed to send email. Recipient count: {}", request.getTo().size(), exception);
-            throw new EmailException("Failed to send email", exception);
+            throw new BusinessException(ErrorCode.INTERNAL_SERVER_ERROR, "Failed to send email");
         }
 
     }
@@ -105,15 +106,15 @@ public class EmailServiceImpl implements EmailService {
             }
 
             if (!StringUtils.hasText(attachment.getFileName())) {
-                throw new EmailException("Attachment file name must not be blank");
+                throw new BusinessException(ErrorCode.BAD_REQUEST, "Attachment file name must not be blank");
             }
 
             if (attachment.getContent() == null) {
-                throw new EmailException("Attachment content must not be null");
+                throw new BusinessException(ErrorCode.BAD_REQUEST, "Attachment content must not be null");
             }
 
             if (!StringUtils.hasText(attachment.getContentType())) {
-                throw new EmailException("Attachment content type must not be blank");
+                throw new BusinessException(ErrorCode.BAD_REQUEST, "Attachment content type must not be blank");
             }
 
             helper.addAttachment(
