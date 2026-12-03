@@ -25,6 +25,8 @@ public class RoleDTO {
 
     private Long updatedBy;
 
+    private Integer hierarchyLevel;
+
     private Long deactivatedBy;
 
     private Long activatedBy;

@@ -18,6 +18,7 @@ public class RoleMapper {
                 .name(role.getName())
                 .description(role.getDescription())
                 .active(role.isActive())
+                .hierarchyLevel(role.getHierarchyLevel())
                 .createdBy(role.getCreatedBy())
                 .updatedBy(role.getUpdatedBy())
                 .createdAt(role.getCreatedAt())

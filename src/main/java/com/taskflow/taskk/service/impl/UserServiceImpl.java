@@ -260,4 +260,10 @@ public class UserServiceImpl implements UserService {
         );
     }
 
+    @Override
+    public void validateUser(Long userId) {
+        userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND, "User not found: " + userId));
+    }
+
 }

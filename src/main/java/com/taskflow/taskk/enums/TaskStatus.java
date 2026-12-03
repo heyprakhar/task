@@ -26,4 +26,4 @@ public enum TaskStatus {
     public boolean isReopening(TaskStatus target) {
         return this == DONE && target == IN_PROGRESS;
     }
-}
+    }

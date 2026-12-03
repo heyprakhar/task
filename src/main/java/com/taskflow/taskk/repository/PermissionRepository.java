@@ -15,5 +15,8 @@ public interface PermissionRepository extends JpaRepository<Permission, Long>, J
     Optional<Permission> findByName(String name);
     boolean existsByName(String name);
     List<Permission> findByIdInAndActiveTrue(Collection<Long> ids);
+    List<Permission> findByActiveTrue();
+
+    Optional<Permission> findByIdAndActiveTrue(Long id);
 
 }

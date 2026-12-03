@@ -10,4 +10,6 @@ public interface PermissionService {
     Collection<? extends GrantedAuthority> getEffectiveAuthorities(User user);
 
     boolean hasAnyPermission(String... permissions);
+
+    void validatePermission(Long permissionId);
 }

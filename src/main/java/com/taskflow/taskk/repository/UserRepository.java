@@ -25,4 +25,6 @@ import java.util.Optional;
     WHERE u.roleId = :roleId
 """)
     List<Long> findAllUserIdsByRoleId(Long roleId);
+
+    Optional<User> findByIdAndActiveTrue(Long id);
 }

@@ -28,6 +28,9 @@ public class Role extends BaseEntity {
     @Builder.Default
     private boolean active = true;
 
+    @Column(nullable = false)
+    private Integer hierarchyLevel;
+
     private Long createdBy;
 
     private Long deactivatedBy;

@@ -13,5 +13,6 @@ public interface UserPermissionRepository extends JpaRepository<UserPermission, 
     List<UserPermission> findByUserIdAndActiveTrue(Long userId);
     Optional<UserPermission> findByUserIdAndPermissionIdAndActiveTrue(Long userId, Long permissionId);
     boolean existsByUserIdAndPermissionIdAndActiveTrue(Long userId, Long permissionId);
+    Optional<UserPermission> findByUserIdAndPermissionId(Long userId, Long permissionId);
 
 }

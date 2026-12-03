@@ -24,4 +24,6 @@ public interface UserService {
     ListResponseDTO<UserDTO> activateUsersByUserIds(List<Long> userIds, String userEmail);
 
     List<Long> getUserIdsByRoleId(Long roleId);
+
+    void validateUser(Long userId);
 }
